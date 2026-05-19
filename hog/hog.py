@@ -300,7 +300,15 @@ def max_scoring_num_rolls(dice=six_sided, times_called=1000):
     1
     """
     # BEGIN PROBLEM 9
-    "*** YOUR CODE HERE ***"
+    avg = make_averaged(roll_dice, times_called)
+    best_num = 1
+    max_avg = avg(1, dice)
+    for i in range(2, 11):
+        curr_avg = avg(i, dice)
+        if curr_avg > max_avg:
+            max_avg = curr_avg
+            best_num = i
+    return best_num
     # END PROBLEM 9
 
 
@@ -344,14 +352,18 @@ def boar_strategy(score, opponent_score, threshold=11, num_rolls=6):
     points, and returns NUM_ROLLS otherwise. Ignore score and Sus Fuss.
     """
     # BEGIN PROBLEM 10
-    return num_rolls  # Remove this line once implemented.
+    if boar_brawl(score, opponent_score) >= threshold:
+        return 0
+    return num_rolls
     # END PROBLEM 10
 
 
 def sus_strategy(score, opponent_score, threshold=11, num_rolls=6):
     """This strategy returns 0 dice when your score would increase by at least threshold."""
     # BEGIN PROBLEM 11
-    return num_rolls  # Remove this line once implemented.
+    if sus_update(0, score, opponent_score) - score >= threshold:
+        return 0
+    return num_rolls
     # END PROBLEM 11
 
 
@@ -361,7 +373,17 @@ def final_strategy(score, opponent_score):
     *** YOUR DESCRIPTION HERE ***
     """
     # BEGIN PROBLEM 12
-    return 6  # Remove this line once implemented.
+    boar_gain = boar_brawl(score, opponent_score)
+    sus_gain = sus_update(0, score, opponent_score) - score
+    if boar_gain >= 11 or sus_gain >= 12:
+        return 0
+    if opponent_score > score + 20:
+        return 8
+    if score > opponent_score + 15:
+        return 5
+    if score >= 80:
+        return 4
+    return 6
     # END PROBLEM 12
 
 
